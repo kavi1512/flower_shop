@@ -1,0 +1,570 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Blossom Haven - Flower Shop</title>
+    <script src="https://cdn.jsdelivr.net/npm/emailjs-com@3/dist/email.min.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #ffe6f0;
+            color: #333;
+        }
+        
+        header nav {
+            background-color: #e91e63;
+            padding: 10px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            color: white;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        
+        header nav h1 {
+            margin: 0;
+            font-weight: 700;
+            cursor: default;
+        }
+        
+        header nav ul {
+            list-style: none;
+            display: flex;
+            gap: 15px;
+            margin: 0;
+            padding: 0;
+        }
+        
+        header nav ul li {
+            cursor: pointer;
+            font-weight: 600;
+            transition: color 0.3s;
+        }
+        
+        header nav ul li:hover {
+            color: #ffc1e3;
+        }
+        
+        section {
+            padding: 20px;
+            max-width: 1000px;
+            margin: 20px auto;
+            background: white;
+            border-radius: 8px;
+            box-shadow: 0 0 10px rgba(233, 30, 99, 0.2);
+        }
+        
+        .hidden {
+            display: none;
+        }
+        
+        form {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+        
+        input,
+        textarea,
+        select,
+        button {
+            padding: 10px;
+            font-size: 1rem;
+            border: 1px solid #e91e63;
+            border-radius: 4px;
+            outline: none;
+        }
+        
+        input:focus,
+        textarea:focus,
+        select:focus {
+            border-color: #ad1457;
+            box-shadow: 0 0 5px #ad1457;
+        }
+        
+        button {
+            background-color: #e91e63;
+            color: white;
+            border: none;
+            cursor: pointer;
+            font-weight: 700;
+            transition: background-color 0.3s;
+        }
+        
+        button:hover {
+            background-color: #ad1457;
+        }
+        
+        .flowers-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+            gap: 20px;
+        }
+        
+        .flower-card {
+            background: #fff0f6;
+            padding: 10px;
+            border-radius: 8px;
+            box-shadow: 0 0 5px rgba(233, 30, 99, 0.2);
+            text-align: center;
+            user-select: none;
+            transition: transform 0.2s;
+        }
+        
+        .flower-card:hover {
+            transform: scale(1.05);
+        }
+        
+        .flower-card img {
+            width: 100%;
+            height: 120px;
+            object-fit: cover;
+            border-radius: 5px;
+            margin-bottom: 8px;
+            cursor: pointer;
+        }
+        
+        .flower-card h4 {
+            cursor: pointer;
+            color: #e91e63;
+            margin-bottom: 5px;
+        }
+        
+        .flower-icons i {
+            margin: 5px;
+            cursor: pointer;
+            color: #e91e63;
+            font-size: 1.2rem;
+            transition: color 0.3s;
+        }
+        
+        .flower-icons i:hover {
+            color: #ad1457;
+        }
+        
+        #cartItemsList {
+            margin-bottom: 15px;
+        }
+        
+        #cartItemsList div {
+            border-bottom: 1px solid #e91e63;
+            padding: 8px 0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        #cartItemsList div span {
+            flex: 1;
+        }
+        
+        #cartItemsList div button {
+            background-color: transparent;
+            color: #e91e63;
+            border: none;
+            font-size: 1.1rem;
+            cursor: pointer;
+        }
+    </style>
+</head>
+
+<body>
+    <header>
+        <nav>
+            <h1>Blossom Haven</h1>
+            <ul>
+                <li onclick="showSection('home')">Home</li>
+                <li onclick="showSection('about')">About Us</li>
+                <li onclick="showSection('contact')">Contact</li>
+                <li onclick="showSection('profile')">Profile</li>
+                <li onclick="showSection('flowers')">Flowers</li>
+                <li onclick="showSection('cart')">Shopping Cart</li>
+                <li onclick="openLogin()">Login</li>
+
+
+            </ul>
+        </nav>
+    </header>
+
+    <section id="home">
+        <h2>Welcome to Blossom Haven</h2>
+        <p>
+            Where every petal tells a story of love, joy, and beauty. At <strong>Blossom Haven</strong>, we believe flowers aren’t just gifts — they’re emotions wrapped in colors and fragrance. Whether you’re celebrating a special day, surprising someone
+            you love, or simply brightening up your home, our handpicked blooms are here to make every moment unforgettable. 🌺
+        </p>
+        <p>
+            Step inside, explore our vibrant collection, and let the magic of flowers bring happiness to your world. 🌿✨
+        </p>
+    </section>
+
+    <section id="about">
+        <h2>About Us</h2>
+        <p>
+            At <strong>Blossom Haven</strong>, we believe that flowers are more than just blossoms — they are heartfelt expressions of love, care, and happiness. 🌹✨
+        </p>
+        <p>
+            Founded with a passion for spreading joy, we bring you fresh, handpicked blooms crafted into beautiful arrangements that brighten every occasion. Whether it’s a birthday, wedding, festival, or a simple moment of kindness, our flowers carry the perfect
+            message.
+        </p>
+        <p>
+            Our mission is to make every home, event, and celebration bloom with elegance. With a commitment to quality, creativity, and timely delivery,
+            <strong>Blossom Haven</strong> is here to be your trusted floral companion. 🌿
+        </p>
+        <p>
+            Step into our garden of colors and fragrances — because every moment deserves to blossom! 🌸
+        </p>
+    </section>
+
+
+    <section id="contact" class="hidden">
+        <h2>Contact Us</h2>
+        <p><strong>Name:</strong> Kavisri Senapathy</p>
+        <p><strong>Phone:</strong> 9876543210</p>
+        <p><strong>Email:</strong> <a href="mailto:kavisrisenapathy@gmail.com">kavisrisenapathy@gmail.com</a></p>
+    </section>
+
+    <section id="profile" class="hidden">
+        <h2>User Profile</h2>
+        <p><strong>Name:</strong> <span id="userName">-</span></p>
+        <p><strong>Email:</strong> <span id="userEmail">-</span></p>
+        <p><strong>Password:</strong> <span id="userPassword">-</span></p>
+        <p><strong>Contact:</strong> <span id="userContact">-</span></p>
+    </section>
+
+    <section id="flowers" class="hidden">
+        <h2>Flowers Collection</h2>
+        <div class="flowers-grid" id="flowersContainer">
+
+            <div class="flower-card">
+                <img src="images/pic1.jpg" alt="Flower 1">
+                <h3>Flower 1</h3>
+                <p>Price: ₹10</p>
+                <button onclick="addToCart({id:1, name:'Flower 1', price:10})">Add to Cart</button>
+            </div>
+
+            <div class="flower-card">
+                <img src="images/pic2.jpg" alt="Flower 2">
+                <h3>Flower 2</h3>
+                <p>Price: ₹20</p>
+                <button onclick="addToCart({id:2, name:'Flower 2', price:20})">Add to Cart</button>
+            </div>
+
+            <div class="flower-card">
+                <img src="images/pic3.jpg" alt="Flower 3">
+                <h3>Flower 3</h3>
+                <p>Price: ₹30</p>
+                <button onclick="addToCart({id:3, name:'Flower 3', price:30})">Add to Cart</button>
+            </div>
+
+            <div class="flower-card">
+                <img src="images/pic4.jpg" alt="Flower 4">
+                <h3>Flower 4</h3>
+                <p>Price: ₹40</p>
+                <button onclick="addToCart({id:4, name:'Flower 4', price:40})">Add to Cart</button>
+            </div>
+
+            <div class="flower-card">
+                <img src="images/pic5.jpg" alt="Flower 5">
+                <h3>Flower 5</h3>
+                <p>Price: ₹50</p>
+                <button onclick="addToCart({id:5, name:'Flower 5', price:50})">Add to Cart</button>
+            </div>
+
+            <div class="flower-card">
+                <img src="images/pic6.jpg" alt="Flower 6">
+                <h3>Flower 6</h3>
+                <p>Price: ₹60</p>
+                <button onclick="addToCart({id:6, name:'Flower 6', price:60})">Add to Cart</button>
+            </div>
+
+            <div class="flower-card">
+                <img src="images/pic7.jpg" alt="Flower 7">
+                <h3>Flower 7</h3>
+                <p>Price: ₹70</p>
+                <button onclick="addToCart({id:7, name:'Flower 7', price:70})">Add to Cart</button>
+            </div>
+
+            <div class="flower-card">
+                <img src="images/pic8.jpg" alt="Flower 8">
+                <h3>Flower 8</h3>
+                <p>Price: ₹80</p>
+                <button onclick="addToCart({id:8, name:'Flower 8', price:80})">Add to Cart</button>
+            </div>
+
+            <div class="flower-card">
+                <img src="images/pic9.jpg" alt="Flower 9">
+                <h3>Flower 9</h3>
+                <p>Price: ₹90</p>
+                <button onclick="addToCart({id:9, name:'Flower 9', price:90})">Add to Cart</button>
+            </div>
+
+            <div class="flower-card">
+                <img src="images/pic10.jpg" alt="Flower 10">
+                <h3>Flower 10</h3>
+                <p>Price: ₹100</p>
+                <button onclick="addToCart({id:10, name:'Flower 10', price:100})">Add to Cart</button>
+            </div>
+
+            <div class="flower-card">
+                <img src="images/pic11.jpg" alt="Flower 11">
+                <h3>Flower 11</h3>
+                <p>Price: ₹110</p>
+                <button onclick="addToCart({id:11, name:'Flower 11', price:110})">Add to Cart</button>
+            </div>
+
+            <div class="flower-card">
+                <img src="images/pic12.jpg" alt="Flower 12">
+                <h3>Flower 12</h3>
+                <p>Price: ₹120</p>
+                <button onclick="addToCart({id:12, name:'Flower 12', price:120})">Add to Cart</button>
+            </div>
+
+            <div class="flower-card">
+                <img src="images/pic13.jpg" alt="Flower 13">
+                <h3>Flower 13</h3>
+                <p>Price: ₹130</p>
+                <button onclick="addToCart({id:13, name:'Flower 13', price:130})">Add to Cart</button>
+            </div>
+
+            <div class="flower-card">
+                <img src="images/pic14.jpg" alt="Flower 14">
+                <h3>Flower 14</h3>
+                <p>Price: ₹140</p>
+                <button onclick="addToCart({id:14, name:'Flower 14', price:140})">Add to Cart</button>
+            </div>
+
+            <div class="flower-card">
+                <img src="images/pic15.jpg" alt="Flower 15">
+                <h3>Flower 15</h3>
+                <p>Price: ₹150</p>
+                <button onclick="addToCart({id:15, name:'Flower 15', price:150})">Add to Cart</button>
+            </div>
+
+        </div>
+    </section>
+
+
+    <section id="cart" class="hidden">
+        <h2>Shopping Cart</h2>
+        <div id="cartItemsList"></div>
+        <form id="cartForm" onsubmit="sendCartOrder(event)">
+            <p><strong>Total Items:</strong> <span id="cartItemCount">0</span></p>
+            <p><strong>Total Price:</strong> ₹<span id="cartTotalPrice">0</span></p>
+
+            <input type="text" id="fullName" placeholder="Full Name" required />
+            <input type="email" id="email" placeholder="Email" required />
+            <input type="password" id="password" placeholder="Password" required />
+            <input type="text" id="cardNumber" placeholder="Card Number" maxlength="16" required />
+            <input type="month" id="expiryDate" required />
+            <input type="text" id="upiId" placeholder="UPI ID (optional)" />
+
+            <img src="images/pic16.jpg" alt="QR Code" style="display:block; width:150px; margin:15px auto;" />
+
+            <button type="submit">Submit Secure Payment</button>
+            <p id="cartStatusMsg" style="font-weight:600;"></p>
+        </form>
+    </section>
+
+    <!-- Login Section -->
+    <section id="login-form" class="hidden">
+        <h2>Login</h2>
+        <form onsubmit="login(event)">
+            <input type="text" id="loginName" placeholder="Name" required />
+            <input type="email" id="loginEmail" placeholder="Email" required />
+            <input type="password" id="loginPassword" placeholder="Password" required />
+            <input type="text" id="loginContact" placeholder="Contact Number" required />
+            <button type="submit">Login</button>
+        </form>
+
+        <!-- Logout Section -->
+        <section id="logoutSection" style="display:none; text-align:center; margin-top:15px;">
+            <h3 id="welcomeMsg"></h3>
+            <button id="logoutBtn" style="background-color:#f44336; color:white; padding:8px 16px; border:none; border-radius:8px; cursor:pointer;">Logout</button>
+        </section>
+    </section>
+
+    <script>
+        emailjs.init("IZLXuAAXDZoxLoNoM");
+
+        let loggedInUser = null;
+        let cartItems = [];
+
+        const cartItemCount = document.getElementById("cartItemCount");
+        const cartTotalPrice = document.getElementById("cartTotalPrice");
+        const cartStatusMsg = document.getElementById("cartStatusMsg");
+
+        function showSection(id) {
+            const sections = ["home", "about", "contact", "profile", "flowers", "cart", "login-form"];
+            sections.forEach(sec => {
+                const el = document.getElementById(sec);
+                if (el) el.classList.add("hidden");
+            });
+            document.getElementById(id).classList.remove("hidden");
+
+            if (id === "profile" && loggedInUser) {
+                document.getElementById("userName").textContent = loggedInUser.name;
+                document.getElementById("userEmail").textContent = loggedInUser.email;
+                document.getElementById("userPassword").textContent = loggedInUser.password;
+                document.getElementById("userContact").textContent = loggedInUser.contact;
+            }
+
+            if (id === "cart") updateCartDisplay();
+        }
+
+        function openLogin() {
+            showSection("login-form");
+        }
+
+        // ✅ LOGIN FUNCTION
+        function login(event) {
+            event.preventDefault();
+            loggedInUser = {
+                name: loginName.value,
+                email: loginEmail.value,
+                password: loginPassword.value,
+                contact: loginContact.value
+            };
+
+            alert("✅ Login successful!");
+            localStorage.setItem("flowerUser", JSON.stringify(loggedInUser));
+
+            document.getElementById("login-form").querySelector("form").style.display = "none";
+            document.getElementById("logoutSection").style.display = "block";
+            document.getElementById("welcomeMsg").textContent = `Welcome, ${loggedInUser.name}!`;
+        }
+
+        // ✅ LOGOUT FUNCTION
+        document.getElementById("logoutBtn").addEventListener("click", function() {
+            localStorage.removeItem("flowerUser");
+            loggedInUser = null;
+
+            alert("✅ You have logged out successfully!");
+
+            document.getElementById("logoutSection").style.display = "none";
+            document.getElementById("login-form").querySelector("form").style.display = "block";
+
+            const msg = document.createElement("div");
+            msg.textContent = "Logout successful!";
+            msg.style.color = "green";
+            msg.style.fontWeight = "bold";
+            msg.style.textAlign = "center";
+            msg.style.marginTop = "10px";
+            document.body.appendChild(msg);
+
+            setTimeout(() => msg.remove(), 3000);
+        });
+
+        // ✅ ADD TO CART FUNCTION
+        function addToCart(flower) {
+            const index = cartItems.findIndex(item => item.id === flower.id);
+            if (index >= 0) cartItems[index].quantity++;
+            else cartItems.push({...flower,
+                quantity: 1
+            });
+            alert(`Added ${flower.name} to cart`);
+            updateCartDisplay();
+        }
+
+        function removeFromCart(id) {
+            cartItems = cartItems.filter(item => item.id !== id);
+            updateCartDisplay();
+        }
+
+        function updateCartDisplay() {
+            const container = document.getElementById("cartItemsList");
+            container.innerHTML = "";
+            if (cartItems.length === 0) container.textContent = "Your cart is empty.";
+            else {
+                cartItems.forEach(item => {
+                    const div = document.createElement("div");
+                    div.innerHTML = `<span>${item.name} (₹${item.price} x ${item.quantity})</span>
+        <button onclick="removeFromCart(${item.id})">&times;</button>`;
+                    container.appendChild(div);
+                });
+            }
+            cartItemCount.textContent = cartItems.reduce((acc, i) => acc + i.quantity, 0);
+            cartTotalPrice.textContent = cartItems.reduce((acc, i) => acc + i.price * i.quantity, 0);
+            cartStatusMsg.textContent = "";
+        }
+
+        function sendCartOrder(event) {
+            event.preventDefault();
+
+            if (cartItems.length === 0) {
+                alert("Your cart is empty.");
+                return;
+            }
+
+            const name = document.getElementById("fullName").value;
+            const email = document.getElementById("email").value;
+            const password = document.getElementById("password").value;
+            const card = document.getElementById("cardNumber").value;
+            const expiry = document.getElementById("expiryDate").value;
+            const upi = document.getElementById("upiId").value;
+
+            let orderDetails = "";
+            cartItems.forEach(item => {
+                orderDetails += `${item.name} - ₹${item.price} x ${item.quantity}\n`;
+            });
+
+            const totalPrice = cartItems.reduce((acc, i) => acc + i.price * i.quantity, 0);
+
+            const params = {
+                to_name: name,
+                to_email: email,
+                user_name: name,
+                user_email: email,
+                message: `Hi ${name}, your payment was successful!\n\nOrder:\n${orderDetails}\nTotal: ₹${totalPrice}\nCard ending: ${card.slice(-4)}\nExpiry: ${expiry}\nUPI: ${upi || 'N/A'}`
+            };
+
+            emailjs.send("service_l0av4t4", "template_mr30gwq", params)
+                .then(() => {
+                    cartStatusMsg.textContent = "✅ Payment successful! Confirmation email sent.";
+                    cartStatusMsg.style.color = "green";
+                    cartItems = [];
+                    updateCartDisplay();
+                    document.getElementById("cartForm").reset();
+                }, (error) => {
+                    cartStatusMsg.textContent = "❌ Failed to send confirmation email.";
+                    cartStatusMsg.style.color = "red";
+                    console.error(error);
+                });
+        }
+
+        function generateFlowers() {
+            const container = document.getElementById("flowersContainer");
+            if (!container) return;
+
+            container.innerHTML = "";
+            for (let i = 1; i <= 15; i++) {
+                const flower = {
+                    id: i,
+                    name: `Flower ${i}`,
+                    price: i * 10,
+                    img: `images/pic${i}.jpg`
+                };
+                const flowerStr = JSON.stringify(flower).replace(/"/g, '&quot;');
+                const div = document.createElement("div");
+                div.className = "flower-card";
+                div.innerHTML = `
+        <img src="${flower.img}" alt="${flower.name}" width="150" height="150"/>
+        <h4>${flower.name}</h4>
+        <p>Price: ₹${flower.price}</p>
+        <div class="flower-icons">
+          <button onclick='addToCart(${flowerStr})'>Add to Cart</button>
+        </div>
+      `;
+                container.appendChild(div);
+            }
+        }
+
+        showSection("home");
+        generateFlowers();
+    </script>
